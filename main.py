@@ -1,13 +1,13 @@
 import random
 
-print("=== SIMULADOR DE DADOS ===")
+print("-=-=-=-=- SIMULADOR DE DADOS -=-=-=-=-")
 
-aposta = input("Escolha par ou impar: ").lower()
-quantidade_jogadas = int(input("Quantas rodadas deseja jogar? "))
+aposta = input("Faça sua aposta, escolha par ou ímpar: ").lower()
+quantidade_jogadas = int(input("Digite a quantidade de jogadas que quer fazer: "))
 
-acertos = 0
+acerto = 0
 
-for rodada in range(1, quantidade_jogadas + 1):
+for rodada in range (1, quantidade_jogadas + 1):
 
     dado = random.randint(1, 6)
 
@@ -16,17 +16,17 @@ for rodada in range(1, quantidade_jogadas + 1):
     else:
         resultado = "impar"
 
-    print(f"Rodada {rodada}: saiu {dado} ({resultado})")
+    print(f"\nRodada: {rodada}: saiu {dado}, {resultado}")
 
     if aposta == resultado:
-        acertos += 1
+        acerto += 1
 
-print("\n=== RESULTADO FINAL ===")
+print(f"\n-=-=-=-=- RESULTADO DA APOSTA -=-=-=-=-")
 
-print(f"Acertos: {acertos}")
-print(f"Erros: {quantidade_jogadas - acertos}")
+print(f"Acertos: {acerto}")
+print(f"erros: {quantidade_jogadas - acerto}")
 
-taxa = (acertos / quantidade_jogadas) * 100
+taxa = (acerto / quantidade_jogadas) * 100
 
-print(f"Taxa de acertos: {taxa:.2f}%")
+print(f"Taxa de acerto: {taxa:.2f}%")
 print("Probabilidade teórica: 50%")
