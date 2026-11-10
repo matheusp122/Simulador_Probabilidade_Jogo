@@ -1,32 +1,22 @@
-import random
+from rolar_dados import jogar_dados
+from roleta_brasileira import jogar_roleta_brasileira
+from roleta import jogar_roleta
 
-print("-=-=-=-=- SIMULADOR DE DADOS -=-=-=-=-")
+print("====ESCOLHA A OPÇÃO DE APOSTA====")
+print("1 - 🎲 Jogue o dado")
+print("2 - 🎰 Gire a roleta")
+print("3 - ⚪ Roleta brasileira")
+print("0 - para sair do programa")
+print("=" * 33)
 
-aposta = input("Faça sua aposta, escolha par ou ímpar: ").lower()
-quantidade_jogadas = int(input("Digite a quantidade de jogadas que quer fazer: "))
+modo_jogo = int(input("Escolha a opção de aposta que quer jogar: "))
 
-acerto = 0
+while modo_jogo not in (1, 2, 3):
+    print("Opção inválida. Por favor, escolha 1, 2 ou 3.")
+    modo_jogo = int(input("Escolha a opção de aposta que quer jogar: "))
 
-for rodada in range (1, quantidade_jogadas + 1):
+if modo_jogo == 1:
+    jogar_dados()
+elif modo_jogo == 2:
 
-    dado = random.randint(1, 6)
-
-    if dado % 2 == 0:
-        resultado = "par"
-    else:
-        resultado = "impar"
-
-    print(f"\nRodada: {rodada}: saiu {dado}, {resultado}")
-
-    if aposta == resultado:
-        acerto += 1
-
-print(f"\n-=-=-=-=- RESULTADO DA APOSTA -=-=-=-=-")
-
-print(f"Acertos: {acerto}")
-print(f"erros: {quantidade_jogadas - acerto}")
-
-taxa = (acerto / quantidade_jogadas) * 100
-
-print(f"Taxa de acerto: {taxa:.2f}%")
-print("Probabilidade teórica: 50%")
+elif modo_jogo == 3:
