@@ -1,6 +1,7 @@
 print("====ESCOLHA A OPÇÃO DE APOSTA====")
 print("1 - 🎲 Jogue o dado")
 print("2 - 🎰 Gire a roleta")
+print("3 - Roleta brasileira")
 print("=" * 33)
 
 while True:
