@@ -18,5 +18,8 @@ while modo_jogo not in (1, 2, 3):
 if modo_jogo == 1:
     jogar_dados()
 elif modo_jogo == 2:
-
+    jogar_roleta()
 elif modo_jogo == 3:
+    jogar_roleta_brasileira()
+else:
+    print("Opção inválida, escolha entre 1, 2 e 3")    
